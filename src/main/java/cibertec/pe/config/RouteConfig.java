@@ -25,6 +25,13 @@ public class RouteConfig {
                         .path("/saludo/v3/api-docs")
                         .filters(f -> f.rewritePath("/saludo/v3/api-docs", "/v3/api-docs"))
                         .uri("lb://Saludo-service"))
+                .route("cuenta-service", r -> r
+                        .path("/api/cuentas/**")
+                        .uri("lb://Rest-Cuenta"))
+                .route("cuenta-api-docs", r -> r
+                        .path("/cuentas/v3/api-docs")
+                        .filters(f -> f.rewritePath("/cuentas/v3/api-docs", "/v3/api-docs"))
+                        .uri("lb://Rest-Cuenta"))
                 .build();
     }
 }
