@@ -32,6 +32,13 @@ public class RouteConfig {
                         .path("/cuentas/v3/api-docs")
                         .filters(f -> f.rewritePath("/cuentas/v3/api-docs", "/v3/api-docs"))
                         .uri("lb://Rest-Cuenta"))
+                .route("identity-service", r -> r
+                        .path("/api/auth/**")
+                        .uri("lb://Identity-Service"))
+                .route("identity-api-docs", r -> r
+                        .path("/identity/v3/api-docs")
+                        .filters(f -> f.rewritePath("/identity/v3/api-docs", "/v3/api-docs"))
+                        .uri("lb://Identity-Service"))
                 .build();
     }
 }
